@@ -1,0 +1,26 @@
+{
+  "name": "pixel-nova-tools-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Pixel Nova Tools SaaS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "saas",
+    "express",
+    "jwt",
+    "tools"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.6.2"
+  }
+}

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Pixel Nova Tools - Plataforma SaaS de Herramientas para Estudiantes y Tecs</title>
+  <meta name="description" content="Quita fondos de imágenes, convierte archivos al instante y genera textos inteligentes con IA. La caja de herramientas definitiva, rápida, moderna y lista para optimizar tu flujo de trabajo diario.">
+  <meta name="keywords" content="quitar fondo, convertidor de imágenes, creador de texto ia, herramientas estudiantes, saas digital, pixel nova">
+  <meta name="author" content="Pixel Nova Solutions">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230a0f1d%22/><path d=%22M30 30 L50 70 L70 30%22 stroke=%22%233b82f6%22 stroke-width=%2210%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/></svg>">
+
+  <!-- Hojas de Estilo -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+  
+  <!-- Script inmediato para prevenir destello blanco en tema claro -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('pixel_nova_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Burbujas de Degradado Flotantes -->
+  <div class="blur-bg blur-primary"></div>
+  <div class="blur-bg blur-accent"></div>
+
+  <!-- Cabecera y Navegación -->
+  <header id="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <i data-lucide="zap"></i>
+        <span>Pixel Nova<span class="text-gradient">Tools</span></span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#herramientas" class="nav-link">Herramientas</a>
+        <a href="#beneficios" class="nav-link">Beneficios</a>
+        <a href="#precios" class="nav-link">Precios</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <a href="auth.html?view=login" class="btn btn-secondary" id="btn-login-nav">Iniciar Sesión</a>
+        <a href="auth.html?view=register" class="btn btn-primary" id="btn-start-nav">Empezar Gratis</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sección Hero Principal -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-badge">
+        <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+        <span>La suite definitiva de herramientas digitales</span>
+      </div>
+      
+      <h1 class="hero-title">
+        Potencia tu productividad con herramientas inteligentes en <span class="text-gradient">Pixel Nova Tools</span>
+      </h1>
+      
+      <p class="hero-subtitle">
+        Quita fondos a imágenes, convierte formatos multimedia y genera textos profesionales con IA en segundos. Todo desde una sola plataforma SaaS ultra rápida.
+      </p>
+      
+      <div class="hero-cta">
+        <a href="auth.html?view=register" class="btn btn-primary btn-lg" id="hero-btn-primary">
+          <span>Comenzar Ahora</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+        <a href="#herramientas" class="btn btn-secondary btn-lg" id="hero-btn-secondary">
+          <span>Explorar Herramientas</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Herramientas -->
+  <section id="herramientas" style="padding: 80px 0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nuestras Herramientas</span>
+        <h2 class="section-title">Soluciones digitales listas para usar</h2>
+        <p class="section-desc">Diseñadas especialmente para estudiantes, creadores y desarrolladores. Sin complicaciones, directo en tu navegador.</p>
+      </div>
+      
+      <div class="features-grid">
+        <!-- Herramienta 1 -->
+        <div class="card feature-card card-glow">
+          <div class="feature-icon-wrapper">
+            <i data-lucide="image"></i>
+          </div>
+          <h3>Removedor de Fondo</h3>
+          <p>Sube imágenes de cualquier formato y elimina el fondo en segundos usando nuestro algoritmo por croma o selector de color de tolerancia inteligente. ¡Descargas transparentes instantáneas!</p>
+          <a href="auth.html?view=register" class="feature-link">
+            <span>Usar herramienta</span>
+            <i data-lucide="chevron-right"></i>
+          </a>
+        </div>
+        
+        <!-- Herramienta 2 -->
+        <div class="card feature-card card-glow">
+          <div class="feature-icon-wrapper">
+            <i data-lucide="refresh-cw"></i>
+          </div>
+          <h3>Convertidor de Archivos</h3>
+          <p>Transforma tus imágenes a formatos JPG, PNG o WebP sin perder calidad. Ajusta el peso, define el nivel de compresión deseado y ahorra almacenamiento al instante.</p>
+          <a href="auth.html?view=register" class="feature-link">
+            <span>Usar herramienta</span>
+            <i data-lucide="chevron-right"></i>
+          </a>
+        </div>
+        
+        <!-- Herramienta 3 -->
+        <div class="card feature-card card-glow">
+          <div class="feature-icon-wrapper">
+            <i data-lucide="pen-tool"></i>
+          </div>
+          <h3>Redactor de Texto con IA</h3>
+          <p>Escribe copys atractivos, correos de trabajo, resúmenes académicos u optimiza ortografías con plantillas predefinidas. Integra tu clave Gemini de forma segura para IA ilimitada.</p>
+          <a href="auth.html?view=register" class="feature-link">
+            <span>Usar herramienta</span>
+            <i data-lucide="chevron-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Beneficios -->
+  <section id="beneficios" style="padding: 80px 0; border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">¿Por qué elegirnos?</span>
+        <h2 class="section-title">El poder de una suite SaaS completa</h2>
+        <p class="section-desc">Nos enfocamos en entregar velocidad, calidad visual y una experiencia de usuario que te encantará usar todos los días.</p>
+      </div>
+      
+      <div class="features-grid" style="grid-template-cols: repeat(auto-fit, minmax(280px, 1fr));">
+        <div style="text-align: center; padding: 20px;">
+          <div class="feature-icon-wrapper" style="margin: 0 auto 20px; background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2); color: var(--success);">
+            <i data-lucide="zap"></i>
+          </div>
+          <h4 style="font-size: 1.15rem; margin-bottom: 10px;">Velocidad Instantánea</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Procesamiento local ultrarrápido en milisegundos directamente desde tu navegador.</p>
+        </div>
+        
+        <div style="text-align: center; padding: 20px;">
+          <div class="feature-icon-wrapper" style="margin: 0 auto 20px; background: rgba(139, 92, 246, 0.1); border-color: rgba(139, 92, 246, 0.2); color: var(--accent);">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <h4 style="font-size: 1.15rem; margin-bottom: 10px;">Privacidad Garantizada</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Tus imágenes y archivos se procesan de forma privada y local sin almacenarse en servidores de terceros.</p>
+        </div>
+        
+        <div style="text-align: center; padding: 20px;">
+          <div class="feature-icon-wrapper" style="margin: 0 auto 20px; background: rgba(6, 182, 212, 0.1); border-color: rgba(6, 182, 212, 0.2); color: #06b6d4;">
+            <i data-lucide="smartphone"></i>
+          </div>
+          <h4 style="font-size: 1.15rem; margin-bottom: 10px;">100% Responsivo</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Diseñado con una grilla flexible óptima para teléfonos móviles, tablets y ordenadores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Precios -->
+  <section id="precios" class="pricing-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Planes y Precios</span>
+        <h2 class="section-title">Elige el plan perfecto para ti</h2>
+        <p class="section-desc">Inicia de forma gratuita y desbloquea el máximo potencial tecnológico cuando lo necesites.</p>
+      </div>
+      
+      <div class="pricing-grid">
+        <!-- Plan Gratuito -->
+        <div class="card pricing-card">
+          <div class="tier-name">Plan Básico</div>
+          <div class="tier-price">Gratis <span>/ siempre</span></div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">Ideal para estudiantes y pruebas ocasionales.</p>
+          
+          <div class="tier-features">
+            <div class="tier-feature-item">
+              <i data-lucide="check"></i>
+              <span>5 créditos diarios de uso</span>
+            </div>
+            <div class="tier-feature-item">
+              <i data-lucide="check"></i>
+              <span>Removedor de fondo básico</span>
+            </div>
+            <div class="tier-feature-item">
+              <i data-lucide="check"></i>
+              <span>Conversión a JPG/PNG/WebP</span>
+            </div>
+            <div class="tier-feature-item disabled">
+              <i data-lucide="x"></i>
+              <span>Redacción IA Avanzada (Ilimitada)</span>
+            </div>
+            <div class="tier-feature-item disabled">
+              <i data-lucide="x"></i>
+              <span>Descargas de imágenes en Alta Resolución</span>
+            </div>
+          </div>
+          
+          <a href="auth.html?view=register" class="btn btn-secondary" style="width: 100%;">Registrarse Gratis</a>
+        </div>
+        
+        <!-- Plan Premium -->
+        <div class="card pricing-card premium-tier">
+          <span class="badge badge-premium popular-badge">Socio SaaS</span>
+          <div class="tier-name" style="color: #f59e0b;">Premium Pro</div>
+          <div class="tier-price">$4.99 <span style="color: rgba(245,158,11,0.75);">/ mes</span></div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">Para creadores digitales y profesionales exigentes.</p>
+          
+          <div class="tier-features">
+            <div class="tier-feature-item">
+              <i data-lucide="check"></i>
+              <span>Uso 100% Ilimitado (sin créditos diarios)</span>
+            </div>
+            <div class="tier-feature-item">
+              <i data-lucide="check"></i>
+              <span>Descargas HD sin compresión</span>
+            </div>
+            <div class="tier-feature-item">
+              <i data-lucide="check"></i>
+              <span>Conversión multiformato en cola</span>
+            </div>
+            <div class="tier-feature-item">
+              <i data-lucide="check"></i>
+              <span>Redacción IA avanzada y directa</span>
+            </div>
+            <div class="tier-feature-item">
+              <i data-lucide="check"></i>
+              <span>Insignia dorada en perfil + Soporte VIP</span>
+            </div>
+          </div>
+          
+          <a href="auth.html?view=register&premium=true" class="btn btn-premium" style="width: 100%; border-color: transparent;">Obtener Premium</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de Página -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <a href="index.html" class="logo footer-logo">
+          <i data-lucide="zap"></i>
+          <span>Pixel Nova<span class="text-gradient">Tools</span></span>
+        </a>
+        
+        <div class="footer-links">
+          <a href="#herramientas">Herramientas</a>
+          <a href="#beneficios">Beneficios</a>
+          <a href="#precios">Precios</a>
+        </div>
+      </div>
+      
+      <div class="footer-copyright">
+        <p>&copy; 2026 Pixel Nova Tools. Todos los derechos reservados. Desarrollado con ❤️ para estudiantes y tecnólogos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Registrar Service Worker para offline-first
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('Service Worker registrado con éxito:', reg.scope))
+          .catch(err => console.error('Error al registrar Service Worker:', err));
+      });
+    }
+
+    // Inicializar iconos Lucide
+    lucide.createIcons();
+    
+    // Cambiar header en scroll
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Redirigir a Dashboard si el usuario ya inició sesión
+    document.addEventListener('DOMContentLoaded', () => {
+      const token = localStorage.getItem('pixel_nova_auth_token');
+      if (token) {
+        // Actualizar links de navegación para ir directo a la suite
+        const loginNavBtn = document.getElementById('btn-login-nav');
+        const startNavBtn = document.getElementById('btn-start-nav');
+        const heroPrimaryBtn = document.getElementById('hero-btn-primary');
+        
+        if (loginNavBtn) {
+          loginNavBtn.innerText = 'Ir al Dashboard';
+          loginNavBtn.href = 'dashboard.html';
+        }
+        if (startNavBtn) {
+          startNavBtn.remove(); // Ocultar el botón duplicado
+        }
+        if (heroPrimaryBtn) {
+          heroPrimaryBtn.querySelector('span').innerText = 'Ir a mi Panel';
+          heroPrimaryBtn.href = 'dashboard.html';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

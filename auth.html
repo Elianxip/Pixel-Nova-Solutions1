@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso - Pixel Nova Tools</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230a0f1d%22/><path d=%22M30 30 L50 70 L70 30%22 stroke=%22%233b82f6%22 stroke-width=%2210%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/></svg>">
+
+  <!-- Hojas de Estilo -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('pixel_nova_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Loader Animado Global -->
+  <div id="global-loader" class="loader-overlay">
+    <div class="loader-spinner"></div>
+    <div class="loader-text" id="loader-text">Autenticando...</div>
+  </div>
+
+  <!-- Burbujas Flotantes -->
+  <div class="blur-bg blur-primary"></div>
+  <div class="blur-bg blur-accent"></div>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      
+      <!-- Botón Volver -->
+      <a href="index.html" class="auth-back">
+        <i data-lucide="arrow-left"></i>
+        <span>Volver al inicio</span>
+      </a>
+
+      <!-- Logo -->
+      <div class="auth-logo">
+        <i data-lucide="zap"></i>
+        <span>Pixel Nova<span class="text-gradient">Tools</span></span>
+      </div>
+
+      <!-- Selector de Pestañas -->
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login" onclick="switchTab('login')">Iniciar Sesión</div>
+        <div class="auth-tab" id="tab-register" onclick="switchTab('register')">Registrarse</div>
+      </div>
+
+      <!-- Formulario 1: LOGIN -->
+      <div class="auth-form-wrapper active" id="wrapper-login">
+        <form id="form-login" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Correo Electrónico</label>
+            <div class="input-wrapper input-with-icon">
+              <input type="email" id="login-email" class="input-field" placeholder="ejemplo@correo.com" required>
+              <i data-lucide="mail"></i>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="login-password">Contraseña</label>
+            <div class="input-wrapper input-with-icon">
+              <input type="password" id="login-password" class="input-field" placeholder="••••••••" required>
+              <i data-lucide="lock"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+            <span>Ingresar a la Plataforma</span>
+            <i data-lucide="log-in"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Formulario 2: REGISTRO -->
+      <div class="auth-form-wrapper" id="wrapper-register">
+        <form id="form-register" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Nombre Completo</label>
+            <div class="input-wrapper input-with-icon">
+              <input type="text" id="reg-name" class="input-field" placeholder="Juan Pérez" required>
+              <i data-lucide="user"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Correo Electrónico</label>
+            <div class="input-wrapper input-with-icon">
+              <input type="email" id="reg-email" class="input-field" placeholder="ejemplo@correo.com" required>
+              <i data-lucide="mail"></i>
+            </div>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="reg-password">Contraseña</label>
+            <div class="input-wrapper input-with-icon">
+              <input type="password" id="reg-password" class="input-field" placeholder="Mínimo 6 caracteres" required oninput="checkPasswordStrength(this.value)">
+              <i data-lucide="lock"></i>
+            </div>
+            <!-- Medidor de seguridad -->
+            <div class="password-strength-container">
+              <div class="password-strength-bar">
+                <div class="password-strength-fill" id="strength-bar-fill"></div>
+              </div>
+              <span class="password-strength-text" id="strength-bar-text">Fuerza de contraseña: Corta</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password-confirm">Confirmar Contraseña</label>
+            <div class="input-wrapper input-with-icon">
+              <input type="password" id="reg-password-confirm" class="input-field" placeholder="Repite tu contraseña" required>
+              <i data-lucide="shield-check"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+            <span>Crear Cuenta Gratis</span>
+            <i data-lucide="user-plus"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="auth-footer" id="auth-footer-text">
+        ¿No tienes una cuenta? <a href="#" onclick="switchTab('register'); return false;">Regístrate gratis</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Configuración Global -->
+  <script src="js/config.js"></script>
+  
+  <!-- Componente Toast -->
+  <script src="js/toasts.js"></script>
+
+  <!-- Script Lógico de Autenticación -->
+  <script>
+    // Inicializar iconos
+    lucide.createIcons();
+
+    // Referencias a elementos
+    const loader = document.getElementById('global-loader');
+    const loaderText = document.getElementById('loader-text');
+
+    // Comprobar parámetros de URL para cargar la vista adecuada
+    document.addEventListener('DOMContentLoaded', () => {
+      // Redirigir si ya está autenticado
+      const token = localStorage.getItem(CONFIG.TOKEN_KEY);
+      if (token) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const view = params.get('view');
+      
+      if (view === 'register') {
+        switchTab('register');
+      } else {
+        switchTab('login');
+      }
+    });
+
+    // Cambiar de pestaña Login / Registro
+    function switchTab(tab) {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const wrapLogin = document.getElementById('wrapper-login');
+      const wrapRegister = document.getElementById('wrapper-register');
+      const footerText = document.getElementById('auth-footer-text');
+
+      if (tab === 'login') {
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+        wrapLogin.classList.add('active');
+        wrapRegister.classList.remove('active');
+        footerText.innerHTML = `¿No tienes una cuenta? <a href="#" onclick="switchTab('register'); return false;">Regístrate gratis</a>`;
+      } else {
+        tabLogin.classList.remove('active');
+        tabRegister.classList.add('active');
+        wrapLogin.classList.remove('active');
+        wrapRegister.classList.add('active');
+        footerText.innerHTML = `¿Ya tienes cuenta? <a href="#" onclick="switchTab('login'); return false;">Inicia sesión aquí</a>`;
+      }
+    }
+
+    // Comprobar fuerza de contraseña
+    function checkPasswordStrength(password) {
+      const fill = document.getElementById('strength-bar-fill');
+      const label = document.getElementById('strength-bar-text');
+
+      if (!password) {
+        fill.style.width = '0%';
+        label.innerText = 'Fuerza de contraseña: Vacía';
+        return;
+      }
+
+      if (password.length < 6) {
+        fill.style.width = '25%';
+        fill.style.background = 'var(--error)';
+        label.innerText = 'Fuerza de contraseña: Débil';
+        return;
+      }
+
+      // Evaluar complejidad
+      const hasLetters = /[a-zA-Z]/.test(password);
+      const hasNumbers = /[0-9]/.test(password);
+      const hasSpecial = /[^a-zA-Z0-9]/.test(password);
+
+      if (password.length >= 10 && hasLetters && hasNumbers && hasSpecial) {
+        fill.style.width = '100%';
+        fill.style.background = 'var(--success)';
+        label.innerText = 'Fuerza de contraseña: Excelente';
+      } else if (password.length >= 8 && hasLetters && hasNumbers) {
+        fill.style.width = '65%';
+        fill.style.background = 'var(--warning)';
+        label.innerText = 'Fuerza de contraseña: Fuerte';
+      } else {
+        fill.style.width = '45%';
+        fill.style.background = 'var(--warning)';
+        label.innerText = 'Fuerza de contraseña: Aceptable';
+      }
+    }
+
+    // Mostrar / Ocultar el cargador
+    function toggleLoader(show, text = 'Procesando...') {
+      if (show) {
+        loaderText.innerText = text;
+        loader.classList.add('active');
+      } else {
+        loader.classList.remove('active');
+      }
+    }
+
+    // Manejar el submit del LOGIN
+    async function handleLogin(event) {
+      event.preventDefault();
+      
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      toggleLoader(true, 'Iniciando sesión...');
+
+      try {
+        const response = await fetch(`${CONFIG.API_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          localStorage.setItem(CONFIG.TOKEN_KEY, data.token);
+          
+          showToast('¡Éxito!', 'Inicio de sesión correcto. Redirigiendo...', 'success');
+          
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1000);
+        } else {
+          toggleLoader(false);
+          showToast('Error de Ingreso', data.message || 'Credenciales incorrectas.', 'error');
+        }
+      } catch (error) {
+        toggleLoader(false);
+        console.error('Login AJAX Error:', error);
+        showToast('Fallo de Red', 'No pudimos conectar con el servidor. Comprueba si el backend está activo.', 'error');
+      }
+    }
+
+    // Manejar el submit del REGISTRO
+    async function handleRegister(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+      const passwordConfirm = document.getElementById('reg-password-confirm').value;
+
+      // Validar contraseñas iguales
+      if (password !== passwordConfirm) {
+        showToast('Validación', 'Las contraseñas ingresadas no coinciden.', 'warning');
+        return;
+      }
+
+      if (password.length < 6) {
+        showToast('Validación', 'La contraseña debe tener al menos 6 caracteres.', 'warning');
+        return;
+      }
+
+      toggleLoader(true, 'Creando cuenta de socio...');
+
+      try {
+        const response = await fetch(`${CONFIG.API_URL}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          localStorage.setItem(CONFIG.TOKEN_KEY, data.token);
+          
+          showToast('¡Felicidades!', 'Cuenta registrada de forma exitosa.', 'success');
+          
+          // Detectar si venía con intenciones premium
+          const params = new URLSearchParams(window.location.search);
+          const wantsPremium = params.get('premium') === 'true';
+
+          setTimeout(() => {
+            if (wantsPremium) {
+              // Redirigir al dashboard activando la compra simulada
+              window.location.href = 'dashboard.html?upgrade=true';
+            } else {
+              window.location.href = 'dashboard.html';
+            }
+          }, 1200);
+        } else {
+          toggleLoader(false);
+          showToast('Error de Registro', data.message || 'No se pudo crear la cuenta.', 'error');
+        }
+      } catch (error) {
+        toggleLoader(false);
+        console.error('Register AJAX Error:', error);
+        showToast('Fallo de Red', 'No se pudo establecer comunicación con el servidor backend.', 'error');
+      }
+    }
+    // Registrar Service Worker para offline-first
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('Service Worker registrado con éxito:', reg.scope))
+          .catch(err => console.error('Error al registrar Service Worker:', err));
+      });
+    }
+  </script>
+</body>
+</html>
